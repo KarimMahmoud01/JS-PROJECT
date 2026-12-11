@@ -1,5 +1,39 @@
 {
   "users": [],
-  "products": [],
+  "products": [
+    {
+      "id": 1,
+      "title": "Smart Watch",
+      "description": "Water resistant smart watch with heart rate tracking",
+      "category": "electronics",
+      "image": "",
+      "sellerId": 1,
+      "price": 150,
+      "stock": 25,
+      "isApproved": true
+    },
+    {
+      "id": 2,
+      "title": "Wireless Headphones",
+      "description": "Bluetooth headphones with noise cancelling",
+      "category": "electronics",
+      "image": "",
+      "sellerId": 1,
+      "price": 80,
+      "stock": 0,
+      "isApproved": true
+    },
+    {
+      "id": 3,
+      "title": "Hidden Product",
+      "description": "Not approved yet, guests should NOT see this",
+      "category": "other",
+      "image": "",
+      "sellerId": 1,
+      "price": 20,
+      "stock": 5,
+      "isApproved": false
+    }
+  ],
   "orders": []
 }
