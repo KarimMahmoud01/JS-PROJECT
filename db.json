@@ -159,6 +159,14 @@
       "isActive": true,
       "email": "salma.scott@example.com",
       "password": "REPLACE_WITH_BCRYPT_HASH"
+    },
+    {
+      "email": "km9133616@gmail.com",
+      "password": "$2a$10$m9rct9tGnZXu8TLjYlnEp.lIJqu1jk45W6TznP5Nmx62Vdl33u7ma",
+      "name": "Karim Mahmoud",
+      "role": "user",
+      "isActive": true,
+      "id": 21
     }
   ],
   "products": [

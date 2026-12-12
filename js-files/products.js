@@ -1,5 +1,3 @@
-const API_URL = "http://localhost:3000";
-
 const message = document.getElementById("message");
 const grid = document.getElementById("productsGrid");
 
