@@ -1,4 +1,5 @@
 const API_URL = "http://localhost:3000";
+
 async function updateProduct(id, updates) {
   const response = await fetch(`${API_URL}/products/${id}`, {
     method: "PATCH",
