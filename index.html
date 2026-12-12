@@ -8,6 +8,7 @@
     <!-- <link rel="stylesheet" href="css/style.css" /> -->
     <script src="js-files/api.js" defer></script>
     <script src="js-files/auth.js" defer></script>
+    <script src="js-files/orders.js" defer></script>
     <script src="js-files/navbar.js" defer></script>
     <script src="js-files/products.js" defer></script>
   </head>
@@ -75,5 +76,42 @@
         class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-6"
       ></div>
     </main>
+    <dialog id="paymentDialog" class="rounded-xl p-6 backdrop:bg-black/50">
+      <form method="dialog" class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">Confirm payment</h2>
+        <p id="paymentTitle"></p>
+        <p>Price: <span id="paymentPrice"></span></p>
+        <label>
+          Quantity:
+          <input
+            type="number"
+            id="paymentQuantity"
+            min="1"
+            value="1"
+            required
+            class="border rounded px-2 py-1 w-20"
+          />
+        </label>
+        <p>Total: <strong id="paymentTotal"></strong></p>
+        <p class="text-sm text-gray-500">
+          This is a mock payment. No real money is charged.
+        </p>
+        <div class="flex gap-2 justify-end">
+          <button
+            value="cancel"
+            formnovalidate
+            class="px-4 py-2 rounded-lg bg-gray-100"
+          >
+            Cancel
+          </button>
+          <button
+            value="confirm"
+            class="px-4 py-2 rounded-lg bg-blue-600 text-white"
+          >
+            Confirm
+          </button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
