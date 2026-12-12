@@ -164,7 +164,7 @@
       "email": "km9133616@gmail.com",
       "password": "$2a$10$m9rct9tGnZXu8TLjYlnEp.lIJqu1jk45W6TznP5Nmx62Vdl33u7ma",
       "name": "Karim Mahmoud",
-      "role": "user",
+      "role": "admin",
       "isActive": true,
       "id": 21
     }
