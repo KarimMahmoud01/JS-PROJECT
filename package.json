@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start": "json-server-auth db.json --port 3000",
+    "start": "json-server-auth db.json --port 3000 --watch",
     "dev": "nodemon --watch db.json --exec \"json-server-auth db.json --port 3000\""
   },
   "dependencies": {

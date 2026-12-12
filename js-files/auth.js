@@ -16,3 +16,31 @@ async function registerUser(name, email, password) {
 
   return data;
 }
+
+async function loginUser(email, password) {
+  const response = await fetch(`${API_URL}/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  const data = await response.json();
+  if (!response.ok) throw new Error(data);
+
+  if (data.user.isActive === false) {
+    throw new Error("This account has been banned!");
+  } else {
+    localStorage.setItem("session", JSON.stringify(data));
+    return data;
+  }
+}
+function getCurrentUser() {
+  const session = localStorage.getItem("session");
+  if (session) return JSON.parse(session).user;
+  else return null;
+}
+
+function logoutUser() {
+  localStorage.removeItem("session");
+  window.location.href = "index.html";
+}
