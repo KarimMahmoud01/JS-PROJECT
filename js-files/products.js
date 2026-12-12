@@ -49,10 +49,13 @@ function renderProductsList(products) {
       </div>
 
       <button
-        class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white 
-               font-medium py-2.5 rounded-lg transition duration-200">
-        Add to cart
-      </button>
+  data-id="${product.id}"
+  ${product.stock > 0 ? "" : "disabled"}
+  class="buy-btn w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white
+         font-medium py-2.5 rounded-lg transition duration-200
+         disabled:bg-gray-300 disabled:cursor-not-allowed">
+  ${product.stock > 0 ? "Buy now" : "Out of stock"}
+</button>
     </div>
   </div>
 `;
@@ -105,6 +108,21 @@ clearFilters.addEventListener("click", () => {
   categoryFilter.value = "";
   sortSelect.value = "";
   updateProducts();
+});
+
+grid.addEventListener("click", async (event) => {
+  const button = event.target.closest(".buy-btn");
+  if (!button) return;
+
+  try {
+    const order = await handlePurchase(button.dataset.id);
+    if (order) {
+      await updateProducts();
+      message.textContent = "Order placed successfully!";
+    }
+  } catch (error) {
+    message.textContent = error.message;
+  }
 });
 
 updateProducts();

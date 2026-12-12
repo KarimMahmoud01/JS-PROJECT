@@ -45,7 +45,7 @@ async function handlePurchase(productId) {
   const response = await fetch(`${API_URL}/products/${productId}`);
   const product = await response.json();
 
-  if (product.productId === user.id) {
+  if (product.sellerId === user.id) {
     throw new Error("You cant buy your own product!");
   }
 
