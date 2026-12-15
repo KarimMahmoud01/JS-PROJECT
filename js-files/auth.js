@@ -44,3 +44,17 @@ function logoutUser() {
   localStorage.removeItem("session");
   window.location.href = "index.html";
 }
+
+function checkRoleAccess(requiredRole) {
+  const user = getCurrentUser();
+  if (!user) {
+    window.location.href = "login.html";
+    return null;
+  }
+
+  if (user.role !== requiredRole) {
+    window.location.href = "index.html";
+    return null;
+  }
+  return user;
+}
