@@ -66,3 +66,8 @@ async function handlePurchase(productId) {
   await updateProduct(product.id, { stock: product.stock - quantity });
   return order;
 }
+async function getOrderHistory(userId) {
+  const response = await fetch(
+    `${API_URL}/orders?userId=${userId}&_expand=product&_sort=id&_order=desc`,
+  );
+}
