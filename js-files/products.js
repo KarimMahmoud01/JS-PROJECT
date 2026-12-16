@@ -2,6 +2,15 @@ const message = document.getElementById("message");
 const grid = document.getElementById("productsGrid");
 const successDialog = document.getElementById("successDialog");
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function renderProductsList(products) {
   grid.innerHTML = "";
   message.innerHTML = "";
@@ -12,54 +21,42 @@ function renderProductsList(products) {
   }
 
   products.forEach((product) => {
+    const title = escapeHtml(product.title);
+    const imageHtml = product.image
+      ? `<img src="${escapeHtml(product.image)}" alt="${title}" class="h-full w-full object-contain p-3 transition duration-300 group-hover:scale-105" />`
+      : `<span class="text-sm text-gray-400">No image</span>`;
+
     const card = document.createElement("div");
-    card.className = "product-card";
+    card.className =
+      "group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition duration-300 hover:shadow-lg";
     card.innerHTML = `
-  <div class="bg-white rounded-xl shadow-sm hover:shadow-lg 
-              transition duration-300 overflow-hidden border border-gray-100">
-
-    <div class="h-48 bg-gray-100 overflow-hidden">
-      <img
-        src="${product.image}"
-        alt="${product.title}"
-        class="w-full h-full object-cover hover:scale-105 transition duration-300"
-      />
-    </div>
-
-    <div class="p-4">
-      <span class="text-xs font-semibold uppercase tracking-wide text-blue-600">
-        ${product.category}
-      </span>
-
-      <h3 class="text-lg font-semibold text-gray-800 mt-2 truncate">
-        ${product.title}
-      </h3>
-
-      <p class="text-sm text-gray-500 mt-2 line-clamp-2">
-        ${product.description}
-      </p>
-
-      <div class="flex items-center justify-between mt-4">
-        <span class="text-xl font-bold text-gray-900">
-          $${product.price}
-        </span>
-
-        <span class="text-xs text-gray-500">
-          Stock: ${product.stock}
-        </span>
+      <div class="flex h-48 items-center justify-center bg-white">
+        ${imageHtml}
       </div>
 
-      <button
-  data-id="${product.id}"
-  ${product.stock > 0 ? "" : "disabled"}
-  class="buy-btn w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white
-         font-medium py-2.5 rounded-lg transition duration-200
-         disabled:bg-gray-300 disabled:cursor-not-allowed">
-  ${product.stock > 0 ? "Buy now" : "Out of stock"}
-</button>
-    </div>
-  </div>
-`;
+      <div class="flex flex-1 flex-col p-4">
+        <span class="text-xs font-semibold uppercase tracking-wide text-accent">
+          ${escapeHtml(product.category)}
+        </span>
+        <h3 class="mt-1 truncate text-base font-medium text-brand">${title}</h3>
+        <p class="mt-1 line-clamp-2 text-sm text-gray-500">
+          ${escapeHtml(product.description)}
+        </p>
+
+        <div class="mt-3 flex items-center justify-between">
+          <span class="text-lg font-bold text-gray-900">$${product.price}</span>
+          <span class="text-xs text-gray-500">Stock: ${product.stock}</span>
+        </div>
+
+        <div class="mt-auto pt-4">
+          <button
+            data-id="${product.id}"
+            ${product.stock > 0 ? "" : "disabled"}
+            class="buy-btn w-full rounded-lg bg-soft py-2.5 font-medium text-brand-dark transition duration-200 hover:bg-brand hover:text-white disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400">
+            ${product.stock > 0 ? "Buy now" : "Out of stock"}
+          </button>
+        </div>
+      </div>`;
 
     grid.appendChild(card);
   });

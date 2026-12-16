@@ -8,40 +8,63 @@ let myProducts = [];
 
 function renderMyProducts(products) {
   productsBody.innerHTML = "";
+
   products.forEach((product) => {
     const row = document.createElement("tr");
+    row.className = "transition hover:bg-gray-50";
+
+    const cellClass = "px-4 py-3 border-t border-gray-200";
+
     const imageCell = document.createElement("td");
-    imageCell.className = "px-4 py-3 border-t border-gray-200";
+    imageCell.className = cellClass;
     if (product.image) {
       const img = document.createElement("img");
       img.src = product.image;
       img.alt = product.title;
-      img.className = "h-12 w-12 object-cover rounded";
+      img.className =
+        "h-12 w-12 rounded-lg border border-gray-200 bg-white object-contain p-1";
       imageCell.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.textContent = "No image";
+      placeholder.className =
+        "flex h-12 w-12 items-center justify-center rounded-lg bg-gray-100 text-center text-[10px] leading-tight text-gray-400";
+      imageCell.appendChild(placeholder);
     }
     row.appendChild(imageCell);
 
     const values = [
-      product.title,
-      product.category,
-      `$${product.price}`,
-      product.stock,
-      product.isApproved ? "Approved" : "Pending",
+      [product.title, "font-medium text-brand"],
+      [product.category, "capitalize"],
+      [`$${product.price}`, "font-semibold"],
+      [product.stock, ""],
     ];
-    values.forEach((value) => {
+    values.forEach(([value, extraClass]) => {
       const cell = document.createElement("td");
-      cell.className = "px-4 py-3 border-t border-gray-200";
+      cell.className = `${cellClass} ${extraClass}`;
       cell.textContent = value;
       row.appendChild(cell);
     });
+
+    const statusCell = document.createElement("td");
+    statusCell.className = cellClass;
+    const badge = document.createElement("span");
+    badge.textContent = product.isApproved ? "Approved" : "Pending";
+    badge.className = product.isApproved
+      ? "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700"
+      : "rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700";
+    statusCell.appendChild(badge);
+    row.appendChild(statusCell);
+
     const actionCell = document.createElement("td");
-    actionCell.className = "px-4 py-3 border-t border-gray-200";
+    actionCell.className = cellClass;
     actionCell.innerHTML = `
-  <div class="flex gap-2">
-    <button data-id="${product.id}" class="edit-btn px-3 py-1 rounded bg-blue-600 text-white text-sm">Edit</button>
-    <button data-id="${product.id}" class="orders-btn px-3 py-1 rounded bg-gray-100 text-sm">Orders</button>
-  </div>`;
+      <div class="flex gap-2">
+        <button data-id="${product.id}" class="edit-btn rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-dark">Edit</button>
+        <button data-id="${product.id}" class="orders-btn rounded-lg bg-soft/30 px-3 py-1.5 text-xs font-medium text-brand transition hover:bg-soft/50">Orders</button>
+      </div>`;
     row.appendChild(actionCell);
+
     productsBody.appendChild(row);
   });
 }

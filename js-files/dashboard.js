@@ -22,6 +22,16 @@ function creatActionCell(html) {
   return cell;
 }
 
+function createBadgeCell(text, badgeClass) {
+  const cell = document.createElement("td");
+  cell.className = "px-4 py-3 border-t border-gray-200";
+  const badge = document.createElement("span");
+  badge.textContent = text;
+  badge.className = `rounded-full px-3 py-1 text-xs font-semibold ${badgeClass}`;
+  cell.appendChild(badge);
+  return cell;
+}
+
 function userName(id) {
   const user = allUsers.find((u) => u.id === id);
   return user ? user.name : `User #${id}`;
@@ -32,19 +42,32 @@ function renderUsersTable() {
 
   allUsers.forEach((user) => {
     const row = document.createElement("tr");
-    appendCells(row, [
-      user.id,
-      user.name,
-      user.email,
-      user.role,
-      user.isActive ? "Active" : "Banned",
-    ]);
+    row.className = "transition hover:bg-gray-50";
+
+    appendCells(row, [user.id, user.name, user.email]);
+
+    row.appendChild(
+      createBadgeCell(
+        user.role,
+        user.role === "admin"
+          ? "bg-brand/10 text-brand"
+          : "bg-gray-100 text-gray-600",
+      ),
+    );
+    row.appendChild(
+      createBadgeCell(
+        user.isActive ? "Active" : "Banned",
+        user.isActive
+          ? "bg-green-100 text-green-700"
+          : "bg-red-100 text-red-700",
+      ),
+    );
 
     let actions = "";
     if (user.role !== "admin") {
       actions = user.isActive
-        ? `<button data-id="${user.id}" class="ban-btn px-3 py-1 rounded bg-red-600 text-white text-sm">Ban</button>`
-        : `<button data-id="${user.id}" class="unban-btn px-3 py-1 rounded bg-gray-100 text-sm">Unban</button>`;
+        ? `<button data-id="${user.id}" class="ban-btn rounded-lg bg-red-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-red-700">Ban</button>`
+        : `<button data-id="${user.id}" class="unban-btn rounded-lg bg-soft/30 px-3 py-1.5 text-xs font-medium text-brand transition hover:bg-soft/50">Unban</button>`;
     }
     row.appendChild(creatActionCell(actions));
     usersBody.appendChild(row);
@@ -53,16 +76,26 @@ function renderUsersTable() {
 
 function renderProductsTable(products) {
   productsBody.innerHTML = "";
+
   products.forEach((product) => {
     const row = document.createElement("tr");
+    row.className = "transition hover:bg-gray-50";
+
     const imageCell = document.createElement("td");
     imageCell.className = "px-4 py-3 border-t border-gray-200";
     if (product.image) {
       const img = document.createElement("img");
       img.src = product.image;
       img.alt = product.title;
-      img.className = "h-12 w-12 object-cover rounded";
+      img.className =
+        "h-12 w-12 rounded-lg border border-gray-200 bg-white object-contain p-1";
       imageCell.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.textContent = "No image";
+      placeholder.className =
+        "flex h-12 w-12 items-center justify-center rounded-lg bg-gray-100 text-center text-[10px] leading-tight text-gray-400";
+      imageCell.appendChild(placeholder);
     }
     row.appendChild(imageCell);
 
@@ -72,18 +105,26 @@ function renderProductsTable(products) {
       product.category,
       `$${product.price}`,
       product.stock,
-      product.isApproved ? "Approved" : "Not approved",
     ]);
 
+    row.appendChild(
+      createBadgeCell(
+        product.isApproved ? "Approved" : "Not approved",
+        product.isApproved
+          ? "bg-green-100 text-green-700"
+          : "bg-amber-100 text-amber-700",
+      ),
+    );
+
     const toggleBtn = product.isApproved
-      ? `<button data-id="${product.id}" class="reject-btn px-3 py-1 rounded bg-gray-100 text-sm">Reject</button>`
-      : `<button data-id="${product.id}" class="approve-btn px-3 py-1 rounded bg-blue-600 text-white text-sm">Approve</button>`;
+      ? `<button data-id="${product.id}" class="reject-btn rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-200">Reject</button>`
+      : `<button data-id="${product.id}" class="approve-btn rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-dark">Approve</button>`;
 
     row.appendChild(
       creatActionCell(`
         <div class="flex gap-2">
           ${toggleBtn}
-          <button data-id="${product.id}" class="delete-btn px-3 py-1 rounded bg-red-600 text-white text-sm">Delete</button>
+          <button data-id="${product.id}" class="delete-btn rounded-lg bg-red-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-red-700">Delete</button>
         </div>`),
     );
     productsBody.appendChild(row);
@@ -95,6 +136,7 @@ function renderOrdersTable(orders) {
 
   orders.forEach((order) => {
     const row = document.createElement("tr");
+    row.className = "transition hover:bg-gray-50";
     appendCells(row, [
       order.id,
       order.product ? order.product.title : "Product removed",
@@ -162,6 +204,9 @@ productsBody.addEventListener("click", (event) => {
   }
 });
 
+const activeTabClasses = ["border-brand", "font-semibold", "text-brand"];
+const inactiveTabClasses = ["border-transparent", "text-gray-500"];
+
 document.getElementById("tabs").addEventListener("click", (event) => {
   const tabBtn = event.target.closest(".tab-btn");
   if (!tabBtn) return;
@@ -174,9 +219,11 @@ document.getElementById("tabs").addEventListener("click", (event) => {
     .classList.remove("hidden");
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.classList.remove("font-bold", "border-b-2", "border-blue-600");
+    btn.classList.remove(...activeTabClasses);
+    btn.classList.add(...inactiveTabClasses);
   });
-  tabBtn.classList.add("font-bold", "border-b-2", "border-blue-600");
+  tabBtn.classList.remove(...inactiveTabClasses);
+  tabBtn.classList.add(...activeTabClasses);
 });
 
 loadDashboard();

@@ -1,21 +1,87 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login - ShopHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+        --color-brand: #1d5b79;
+        --color-brand-dark: #14425a;
+        --color-accent: #eea10f;
+        --color-soft: #8dbcd9;
+      }
+    </style>
   </head>
-  <body>
-    <h1>Log in</h1>
+  <body class="flex min-h-screen flex-col bg-gray-50 text-gray-800">
+    <header class="border-b border-gray-200 bg-white">
+      <div class="mx-auto flex max-w-7xl items-center px-6 py-4">
+        <a href="index.html" class="text-2xl font-bold text-brand">
+          Shop<span class="text-accent">Hub</span>
+        </a>
+      </div>
+    </header>
 
-    <form id="loginForm">
-      <input type="email" id="email" placeholder="Email" required />
-      <input type="password" id="password" placeholder="Password" required />
-      <button type="submit">Log in</button>
-    </form>
+    <main class="flex flex-1 items-center justify-center px-4 py-10">
+      <div
+        class="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-sm"
+      >
+        <h1 class="text-2xl font-bold text-brand">Welcome back</h1>
+        <p class="mt-1 text-sm text-gray-500">
+          Log in to buy and sell on ShopHub.
+        </p>
 
-    <p id="message"></p>
-    <p>No account yet? <a href="register.html">Register</a></p>
+        <form id="loginForm" class="mt-6 grid gap-4">
+          <label class="grid gap-1 text-sm font-medium text-gray-700">
+            Email
+            <input
+              type="email"
+              id="email"
+              placeholder="you@example.com"
+              required
+              class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 hover:border-gray-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10"
+            />
+          </label>
+
+          <label class="grid gap-1 text-sm font-medium text-gray-700">
+            Password
+            <input
+              type="password"
+              id="password"
+              placeholder="Your password"
+              required
+              class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 hover:border-gray-300 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10"
+            />
+          </label>
+
+          <button
+            type="submit"
+            class="rounded-lg bg-brand py-3 font-semibold text-white transition hover:bg-brand-dark"
+          >
+            Log in
+          </button>
+        </form>
+
+        <p id="message" class="mt-4 min-h-5 text-sm text-red-600"></p>
+
+        <p class="mt-2 text-center text-sm text-gray-500">
+          No account yet?
+          <a
+            href="register.html"
+            class="font-semibold text-brand hover:text-accent"
+            >Register</a
+          >
+        </p>
+      </div>
+    </main>
 
     <script src="js-files/api.js"></script>
     <script src="js-files/auth.js"></script>
