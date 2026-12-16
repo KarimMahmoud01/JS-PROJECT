@@ -87,10 +87,103 @@
             <th class="px-4 py-3">Price</th>
             <th class="px-4 py-3">Stock</th>
             <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">Actions</th>
           </tr>
         </thead>
         <tbody id="productsBody"></tbody>
       </table>
     </main>
+    <dialog id="editDialog" class="rounded-xl p-6 backdrop:bg-black/50">
+      <form id="editForm" class="grid gap-3 w-80">
+        <h2 class="text-lg font-semibold">Edit product</h2>
+        <input
+          type="text"
+          id="editTitle"
+          required
+          class="border rounded px-3 py-2"
+        />
+        <textarea
+          id="editDescription"
+          required
+          class="border rounded px-3 py-2"
+        ></textarea>
+        <select id="editCategory" required class="border rounded px-3 py-2">
+          <option value="electronics">Electronics</option>
+          <option value="home">Home</option>
+          <option value="fashion">Fashion</option>
+          <option value="books">Books</option>
+          <option value="sports">Sports</option>
+          <option value="beauty">Beauty</option>
+          <option value="toys">Toys</option>
+          <option value="office">Office</option>
+          <option value="outdoors">Outdoors</option>
+          <option value="accessories">Accessories</option>
+        </select>
+        <input
+          type="number"
+          id="editPrice"
+          min="0.01"
+          step="0.01"
+          required
+          class="border rounded px-3 py-2"
+        />
+        <input
+          type="number"
+          id="editStock"
+          min="0"
+          step="1"
+          required
+          class="border rounded px-3 py-2"
+        />
+        <label class="text-sm text-gray-500">
+          New image (optional, leave empty to keep the current one)
+          <input
+            type="file"
+            id="editImage"
+            accept="image/*"
+            class="block mt-1"
+          />
+        </label>
+        <p id="editMessage" class="text-sm text-red-600"></p>
+        <div class="flex gap-2 justify-end">
+          <button
+            type="button"
+            id="cancelEdit"
+            class="px-4 py-2 rounded-lg bg-gray-100"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-lg bg-blue-600 text-white"
+          >
+            Save
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="ordersDialog" class="rounded-xl p-6 backdrop:bg-black/50">
+      <h2 id="ordersDialogTitle" class="text-lg font-semibold mb-3"></h2>
+      <p id="ordersDialogMessage" class="text-sm text-gray-500"></p>
+      <table class="w-full text-left border border-gray-200 mb-4">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-3 py-2">Order #</th>
+            <th class="px-3 py-2">Buyer</th>
+            <th class="px-3 py-2">Quantity</th>
+            <th class="px-3 py-2">Total</th>
+          </tr>
+        </thead>
+        <tbody id="productOrdersBody"></tbody>
+      </table>
+      <button
+        type="button"
+        id="closeOrders"
+        class="px-4 py-2 rounded-lg bg-gray-100"
+      >
+        Close
+      </button>
+    </dialog>
   </body>
 </html>
