@@ -164,7 +164,7 @@
       "email": "km9133616@gmail.com",
       "password": "$2a$10$m9rct9tGnZXu8TLjYlnEp.lIJqu1jk45W6TznP5Nmx62Vdl33u7ma",
       "name": "Karim Mahmoud",
-      "role": "seller",
+      "role": "user",
       "isActive": true,
       "id": 21
     },
@@ -208,7 +208,7 @@
       "image": "data:image/png;base64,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",
       "sellerId": 8,
       "price": 59,
-      "stock": 8,
+      "stock": 7,
       "isApproved": true
     },
     {
@@ -1277,6 +1277,17 @@
       "price": 10,
       "stock": 5,
       "isApproved": false
+    },
+    {
+      "title": "game",
+      "description": "sadfxgchvjbjyhtrewqert",
+      "category": "electronics",
+      "price": 500,
+      "stock": 3,
+      "image": "",
+      "sellerId": 22,
+      "isApproved": false,
+      "id": 101
     }
   ],
   "orders": [
@@ -1678,6 +1689,13 @@
       "quantity": 1,
       "totalAmount": 129,
       "id": 57
+    },
+    {
+      "productId": 3,
+      "userId": 21,
+      "quantity": 1,
+      "totalAmount": 59,
+      "id": 58
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
