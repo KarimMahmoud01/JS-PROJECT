@@ -11,7 +11,7 @@
     {
       "id": 2,
       "name": "Maya Reed",
-      "role": "user",
+      "role": "seller",
       "isActive": true,
       "email": "maya.reed@example.com",
       "password": "REPLACE_WITH_BCRYPT_HASH"
@@ -164,9 +164,17 @@
       "email": "km9133616@gmail.com",
       "password": "$2a$10$m9rct9tGnZXu8TLjYlnEp.lIJqu1jk45W6TznP5Nmx62Vdl33u7ma",
       "name": "Karim Mahmoud",
-      "role": "admin",
+      "role": "seller",
       "isActive": true,
       "id": 21
+    },
+    {
+      "email": "ahmed@gmail.com",
+      "password": "$2a$10$CRM8HUBtr1z0udI11GjfleTaWWC.46/t3m.6lsKKQ0ITKiDjM8N5y",
+      "name": "ahmed",
+      "role": "user",
+      "isActive": true,
+      "id": 22
     }
   ],
   "products": [
@@ -178,7 +186,7 @@
       "image": "data:image/png;base64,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",
       "sellerId": 21,
       "price": 89,
-      "stock": 43,
+      "stock": 42,
       "isApproved": true
     },
     {
@@ -189,7 +197,7 @@
       "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAC0CAIAAAAl/ja/AAAHjklEQVR42u3da1BUVQDA8cO6yyIgLMhLQMQIpyyfoGsQNr7NNC2VUERZMYE0RTO0NLOHE+P4aMpXDKEZFkU1UWYPzUbLnHVUVIwcq2lGBVGQx4Ivlgt9YGZDdiGyx8C5/9+n9c7dvXeP/zl7uHtRJ8ulcwKQhYYhAEEDBA0QNEDQIGiAoAGCBggaIGgQNEDQAEEDBA0QNAgaIGiAoAGCBlqjVdsbNpvNanvLRqNRPW/WSSW/JKvCjtVZtuRB07HaypY5aIc1j548S2357s/PUU/TcgZtn7IKO25P2fJlLWHQLWom5bazlqxp2YJuXjMptzNrmZrWULM6NR8fmX501lAzTcvUtIaaaVqmpjUS/w1BhSMmQ9C2qYWa/2HTEkzSGmlqBuMp1ZKD6ZnRE9w+Csl07qBZPbOSZoYGMzRA0Kw3WHUQNEDQAEGDoAGCBggaIGiAoEHQQIelZQjaw+G/1fL/4ztRgpYk5eYnQ9YsOWSouYOfFUFTM00TNMXQNEHL2gpNEzQImumZsyVogKABggYIGgQNEDRA0ABBAwQNggYIGiBogKBB0ABBAwQNEDRA0CBogKABggYIGiBoEDRA0ABBAwQNEDQIGiBogKABggYIGgQNEDRA0ABBAwQNggYIGiBogKABggZBAwQNEDRA0P+O0ZNncbYEDRA00x7TM0HTCjUTtGzFUDNBy9MNNbdByxC0p579+TmkTNBM1WDJARA0QNBgDY3b/Uc/LLJkZ4YGCBoEDRA0QNDA3+dkuXSu85692WzmssC/yHbRxmg0MkMDBA0QtI3tk7GD3A3HeoOgAYJuc4KBmkev0wfdqT8fGU+CZiXN6llNa2iaVvmISRJ086mFpu+sZjkWb/LM0DRNzbItOWha5TWLzn4vh0O2GzyacJtH24tmyS4TSRi0fdNk3dqnlnwXPeUMurWs1Vm2w9WXrNfvZQ66taYh8bdRkgdN2SrpWHVBq7lsVd0doLqgITduHwVBAwQNEDRA0CBogKABggYIGiBoqJEk/yWFoijjpyba/jhx3MiF82dPipu3N29HG/ssTjVdrajM3Jl7srBIUZRhQwYlJcTGJi5s8eLZW9bNXZAuhNA7O4eHhaanJffw9xNClF2t2JaVc+rMz1qtdmjEgOTEGe7ubk1HmTR+1KKURCFE3qd7b9y8OTvucUVRbOfT4qApc+Pd3Vyzcz78av8hRVFGDo9KSoh1cdHf2VAcP1n4ZuYui6V2/OjhT86Jc3Jyst/Y0NDwwSd78vfua2honDB2hCl+GkF3ODqdtkW+f7lPvaKsWLPOGDFg28ZXdDrtkaMFxwoK9336rhDik8+/KiuvTDbNaHqppifeqqvL3PF+7sd7ljw1t15RnluzLnpY5OJUk6Io2Tl5r67fnLFmuRCiq4tLYdHZC8WXegb1sD8H+4MeOXrCz7f7gUNHNqxd6WXwPHDox+OnzkQbI+5gEG7V1WVs2r7ymQWhvYKff3n9j0dPRBsj7Df6+XhbrfXbNq69fuNG+guvDRnc//57+7Dk6PROFRbpdNp5c+K8vQzd3N3HjowZM+LBtp/S2Nio1zvbnmuKn+bp0c3by5CWavrt9/MXS0qFEBqNJjF+etau3PYf1LVrV4Onh59vd3c310cfHt1azRdLShOSl857ekVFZbXDHc79+ntwYMDA/n0Nnh4Tx404VnDa4cbwsN5zZk719vIMDgzw9ja4u7kyQ3c4Vmv9mCkJTY9Tk+InTxjzl/vo9fqeQYF/68VDQ4Jez1gthCi9Uh4SHPTnOGq1gQF+l6+U9/D3FUJEGyM+zv+y8Kez9i9VeqXc/qDhYaGznpjyxvadDQ0Nvj7dn3j8ETdXB5EdOXqi9HKZEKLg9JlRD0Xb72Cx1BgMHk2PvQye1dU1rW1ssvvD/P733RMaEkzQMiw5jp8s/KK4pP0vXlZ+de2GrccLzgyPHurv63P+YnHzhURJ6RV/Px/blvmmGVsy342JGtLipQL8fBwedFjkoGGRg4QQn325f3PmruVpKfb7RA0dnL93n4teP3jA/Q7P08OjW1WVpelxZVW1p0e31jY2Nja+teM9nU43P3EGVzkkMaBfX6u1Puud3IrKqpra2m8OfL/vux/a2N/Xp3taqil7d56iKAP73Xurzrpj90eWmtqKyqrXt2aH9Q4JDgyw7XxPeFiAv+/Bw+b2HPRYQeF7efllVyuuX79RXHLZUlPr8ASCAgNyMjdlvZnhZfB0uEOfsN4Xii+dPF1UVW3Z8/V3kYP6OdxotdavXb/Fy8uQlBDLVY5OsOSIeWDIymULmm+ZOX3y7LjHWuyzevmijDXpmTtzU5euqq9XoowRyaaZbR8lNCT47t69vv720ISxIzJeTN/6dk5i6rM6XZehEQNXLWt5eSQpIda0IN0YOfC2Ee/Sxf6gemfnn87+sjj9pZpr18LvCl2UYrqzQdDrndPTkjdty66puTZuVEyUMcLhxoLTRQcPmw8eNme9kyuEWLEkxeECpjPiN1YgFb5YAUEDBA0QNEDQIGiAoAGCBggaIGgQNEDQAEEDBA0QNAgaIGiAoAGCBggaBA0QNEDQAEED9v4ATh8/jkpW35sAAAAASUVORK5CYII=",
       "sellerId": 9,
       "price": 129,
-      "stock": 14,
+      "stock": 8,
       "isApproved": true
     },
     {
@@ -1621,6 +1629,55 @@
       "userId": 1,
       "quantity": 1,
       "totalAmount": 29
+    },
+    {
+      "productId": 2,
+      "userId": 21,
+      "quantity": 1,
+      "totalAmount": 129,
+      "id": 51
+    },
+    {
+      "productId": 2,
+      "userId": 21,
+      "quantity": 1,
+      "totalAmount": 129,
+      "id": 52
+    },
+    {
+      "productId": 2,
+      "userId": 21,
+      "quantity": 1,
+      "totalAmount": 129,
+      "id": 53
+    },
+    {
+      "productId": 2,
+      "userId": 21,
+      "quantity": 1,
+      "totalAmount": 129,
+      "id": 54
+    },
+    {
+      "productId": 2,
+      "userId": 22,
+      "quantity": 1,
+      "totalAmount": 129,
+      "id": 55
+    },
+    {
+      "productId": 1,
+      "userId": 22,
+      "quantity": 1,
+      "totalAmount": 89,
+      "id": 56
+    },
+    {
+      "productId": 2,
+      "userId": 22,
+      "quantity": 1,
+      "totalAmount": 129,
+      "id": 57
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

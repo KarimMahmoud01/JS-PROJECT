@@ -70,4 +70,6 @@ async function getOrderHistory(userId) {
   const response = await fetch(
     `${API_URL}/orders?userId=${userId}&_expand=product&_sort=id&_order=desc`,
   );
+  if (!response.ok) throw new Error("Could not load orders");
+  return response.json();
 }

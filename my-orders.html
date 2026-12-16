@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - ShopHub</title>
+    <script src="js-files/api.js" defer></script>
+    <script src="js-files/auth.js" defer></script>
+    <script src="js-files/orders.js" defer></script>
+    <script src="js-files/navbar.js" defer></script>
+    <script src="js-files/my-orders.js" defer></script>
+  </head>
+  <body>
+    <header class="flex items-center justify-between p-6">
+      <a href="index.html" class="text-2xl font-bold">ShopHub</a>
+      <nav id="navbar" class="flex items-center gap-4"></nav>
+    </header>
+
+    <main class="p-6">
+      <h1 class="text-xl font-semibold mb-4">My Orders</h1>
+      <p id="message"></p>
+
+      <table class="w-full text-left border border-gray-200">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-4 py-3">Order #</th>
+            <th class="px-4 py-3">Product</th>
+            <th class="px-4 py-3">Quantity</th>
+            <th class="px-4 py-3">Total</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </main>
+  </body>
+</html>
