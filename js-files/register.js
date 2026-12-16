@@ -16,7 +16,8 @@ registerForm.addEventListener("submit", async (event) => {
 
   try {
     await registerUser(name, email, password);
-    window.location.href = "login.html";
+    await loginUser(email, password);
+    window.location.href = "index.html";
   } catch (error) {
     message.textContent = error.message;
   }
