@@ -7,8 +7,9 @@ loginForm.addEventListener("submit", async (event) => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   try {
-    await loginUser(email, password);
-    window.location.href = "index.html";
+    const session = await loginUser(email, password);
+    window.location.href =
+      session.user.role === "admin" ? "dashboard.html" : "index.html";
   } catch (error) {
     message.textContent = error.message;
   }

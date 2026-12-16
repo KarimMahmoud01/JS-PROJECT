@@ -164,7 +164,7 @@
       "email": "km9133616@gmail.com",
       "password": "$2a$10$m9rct9tGnZXu8TLjYlnEp.lIJqu1jk45W6TznP5Nmx62Vdl33u7ma",
       "name": "Karim Mahmoud",
-      "role": "user",
+      "role": "admin",
       "isActive": true,
       "id": 21
     },
@@ -175,6 +175,14 @@
       "role": "user",
       "isActive": true,
       "id": 22
+    },
+    {
+      "email": "sheetos@gmail.com",
+      "password": "$2a$10$ckJL26WPu8jxElrAxnfVF.GEVEv35BEK18NwTf6tAphGYFjG2FIV.",
+      "name": "sheetos",
+      "role": "user",
+      "isActive": true,
+      "id": 23
     }
   ],
   "products": [
@@ -220,7 +228,7 @@
       "sellerId": 4,
       "price": 39,
       "stock": 43,
-      "isApproved": false
+      "isApproved": true
     },
     {
       "id": 5,
@@ -1279,14 +1287,14 @@
       "isApproved": false
     },
     {
-      "title": "game",
-      "description": "sadfxgchvjbjyhtrewqert",
-      "category": "electronics",
-      "price": 500,
-      "stock": 3,
+      "title": "dwegawfesrgtdhy",
+      "description": "asdfhygjuykjthgdr",
+      "category": "home",
+      "price": 55,
+      "stock": 53,
       "image": "",
       "sellerId": 22,
-      "isApproved": false,
+      "isApproved": true,
       "id": 101
     }
   ],
@@ -1696,6 +1704,13 @@
       "quantity": 1,
       "totalAmount": 59,
       "id": 58
+    },
+    {
+      "productId": 101,
+      "userId": 23,
+      "quantity": 2,
+      "totalAmount": 110,
+      "id": 59
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
