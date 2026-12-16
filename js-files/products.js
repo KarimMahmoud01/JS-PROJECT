@@ -1,5 +1,6 @@
 const message = document.getElementById("message");
 const grid = document.getElementById("productsGrid");
+const successDialog = document.getElementById("successDialog");
 
 function renderProductsList(products) {
   grid.innerHTML = "";
@@ -118,11 +119,18 @@ grid.addEventListener("click", async (event) => {
     const order = await handlePurchase(button.dataset.id);
     if (order) {
       await updateProducts();
-      message.textContent = "Order placed successfully!";
+      document.getElementById("successOrderId").textContent = order.id;
+      document.getElementById("successQuantity").textContent = order.quantity;
+      document.getElementById("successTotal").textContent =
+        `$${order.totalAmount}`;
+      successDialog.showModal();
     }
   } catch (error) {
     message.textContent = error.message;
   }
 });
 
+document
+  .getElementById("closeSuccess")
+  .addEventListener("click", () => successDialog.close());
 updateProducts();

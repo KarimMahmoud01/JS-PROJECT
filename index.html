@@ -113,5 +113,30 @@
         </div>
       </form>
     </dialog>
+    <dialog
+      id="successDialog"
+      class="rounded-xl p-6 backdrop:bg-black/50 text-center"
+    >
+      <div class="grid gap-3 w-72">
+        <div
+          class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-2xl text-green-600"
+        >
+          ✓
+        </div>
+        <h2 class="text-lg font-semibold">Purchase confirmed!</h2>
+        <p class="text-sm text-gray-500">Thank you for your order.</p>
+        <div class="text-sm">
+          <p>Order #<span id="successOrderId"></span></p>
+          <p>Quantity: <span id="successQuantity"></span></p>
+          <p>Total: <strong id="successTotal"></strong></p>
+        </div>
+        <button
+          id="closeSuccess"
+          class="w-full rounded-lg bg-blue-600 py-2 text-white"
+        >
+          OK
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>
